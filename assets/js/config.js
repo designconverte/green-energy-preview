@@ -16,8 +16,8 @@ window.GREEN_CONFIG = {
   /* Vendas e assistência têm números próprios no site atual.
      `numero` é só para exibição; `e164` é o que entra no link wa.me. */
   whatsapp: {
-    numero: '(11) 92221-2056',
-    e164: '5511922212056',
+    numero: '(11) 92233-9238',
+    e164: '5511922339238',
   },
   assistencia: {
     numero: '(15) 98161-6225',
