@@ -14,9 +14,9 @@
 <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <link rel="stylesheet" href="https://use.typekit.net/huq4gym.css">
-<link rel="stylesheet" href="assets/css/green.css?v=1.16.0">
+<link rel="stylesheet" href="assets/css/green.css?v=1.17.0">
 
-<script src="assets/js/consent.js?v=1.16.0"></script>
+<script src="assets/js/consent.js?v=1.17.0"></script>
 
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -236,7 +236,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 
-<script src="assets/js/config.js?v=1.16.0"></script>
+<script src="assets/js/config.js?v=1.17.0"></script>
+<script src="assets/js/render.js?v=1.17.0"></script>
 <script>
   (function () {
     var cfg = window.GREEN_CONFIG;
@@ -249,11 +250,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.querySelectorAll('[data-config-href]').forEach(function (el) {
       el.href = pegar(el.dataset.configHref) || '#';
     });
+    window.GREEN_ORIGEM = window.GREEN_RENDER.resolverOrigem();
     document.querySelectorAll('[data-whats]').forEach(function (el) {
-      var texto = cfg.mensagens[el.dataset.whats] || cfg.mensagens.geral;
-      var prefixo = cfg.prefixoMensagem;
-      if (prefixo && texto.toLowerCase().indexOf(prefixo.toLowerCase()) !== 0) texto = prefixo + '. ' + texto;
-      el.href = 'https://wa.me/' + cfg.whatsapp.e164 + '?text=' + encodeURIComponent(texto);
+      el.href = window.GREEN_RENDER.linkWhats(el.dataset.whats);
       el.target = '_blank';
       el.rel = 'noopener';
     });

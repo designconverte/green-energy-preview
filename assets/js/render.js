@@ -48,6 +48,36 @@ window.GREEN_RENDER = (() => {
     return `${ola}${pontuacao} ${vim} pelo ${origem} e ${resto.charAt(0).toLowerCase()}${resto.slice(1)}`;
   }
 
+  /* Origem do anúncio (config.origemAnuncio): o utm_source do endereço
+     manda; sem ele, vale o que a visita trouxe antes (a pessoa chega na home
+     pelo anúncio e abre um modelo depois); sem nada, `semOrigem`. Fica no
+     sessionStorage: some quando a aba fecha. Só o navegador chama (app.js e
+     privacidade.html), antes de montar os links, e guarda o resultado em
+     window.GREEN_ORIGEM. Chave desligada: null, e nada muda na mensagem. */
+  const CHAVE_ORIGEM = 'green_origem_anuncio';
+
+  function resolverOrigem() {
+    const opcoes = window.GREEN_CONFIG.origemAnuncio;
+    if (!opcoes || !opcoes.ativo) return null;
+    const fontes = opcoes.fontes || {};
+    const semOrigem = opcoes.semOrigem || 'site';
+    const conhecidos = Object.values(fontes);
+
+    const daUrl = new URLSearchParams(location.search).get('utm_source');
+    if (daUrl !== null) {
+      const nome = fontes[daUrl.trim().toLowerCase()] || null;
+      try {
+        if (nome) sessionStorage.setItem(CHAVE_ORIGEM, nome);
+        else sessionStorage.removeItem(CHAVE_ORIGEM);
+      } catch (e) { /* sem storage: vale só para esta página */ }
+      return nome || semOrigem;
+    }
+
+    let guardada = null;
+    try { guardada = sessionStorage.getItem(CHAVE_ORIGEM); } catch (e) { /* idem */ }
+    return guardada && conhecidos.includes(guardada) ? guardada : semOrigem;
+  }
+
   /** Monta o link do WhatsApp com a mensagem já preenchida. */
   function linkWhats(chave, trocas = {}) {
     const cfg = window.GREEN_CONFIG;
@@ -395,7 +425,7 @@ window.GREEN_RENDER = (() => {
   const urlModelo = (m) => `modelos-de-motos/${m.slug || m.id}/`;
 
   return {
-    escapar, real, ICONE_WHATS, nomeCompleto, categoriasDe, linkWhats, comOrigem,
+    escapar, real, ICONE_WHATS, nomeCompleto, categoriasDe, linkWhats, comOrigem, resolverOrigem,
     ordenados, selos, numeros, parcelas, preco, eyebrow, eyebrowCurto, card, faq,
     HEX_VALIDO, IMAGEM_LOCAL, paletaDe, fotosDaCor, slides, miniaturas, ficha,
     equipamentos, swatches, urlModelo,

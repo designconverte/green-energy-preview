@@ -64,35 +64,9 @@
   }
 
   /* ── 0. Origem do anúncio (config.origemAnuncio) ──────────────────────
-     Decide o "vim pelo ___" da mensagem do WhatsApp. O utm_source do
-     endereço manda; sem ele, vale o que a visita trouxe antes (a pessoa
-     chega na home pelo anúncio e abre um modelo depois); sem nada, `semOrigem`.
-     Fica no sessionStorage: some quando a aba fecha. */
-  const CHAVE_ORIGEM = 'green_origem_anuncio';
-
-  function resolverOrigem() {
-    const opcoes = cfg.origemAnuncio;
-    if (!opcoes || !opcoes.ativo) return null;
-    const fontes = opcoes.fontes || {};
-    const semOrigem = opcoes.semOrigem || 'site';
-    const conhecidos = Object.values(fontes);
-
-    const daUrl = new URLSearchParams(location.search).get('utm_source');
-    if (daUrl !== null) {
-      const nome = fontes[daUrl.trim().toLowerCase()] || null;
-      try {
-        if (nome) sessionStorage.setItem(CHAVE_ORIGEM, nome);
-        else sessionStorage.removeItem(CHAVE_ORIGEM);
-      } catch (e) { /* sem storage: vale só para esta página */ }
-      return nome || semOrigem;
-    }
-
-    let guardada = null;
-    try { guardada = sessionStorage.getItem(CHAVE_ORIGEM); } catch (e) { /* idem */ }
-    return guardada && conhecidos.includes(guardada) ? guardada : semOrigem;
-  }
-
-  window.GREEN_ORIGEM = resolverOrigem();
+     Decide o "vim pelo ___" da mensagem do WhatsApp (regra no render.js,
+     a mesma da privacidade.html). */
+  window.GREEN_ORIGEM = R.resolverOrigem();
 
   /* As páginas de modelo saem do build com os links de WhatsApp já escritos
      (mensagem de sempre). Aqui a frase da origem entra neles: uma vez na
