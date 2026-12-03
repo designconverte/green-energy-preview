@@ -124,15 +124,44 @@
       gravarEscolha(aceitou);
       aplicar(aceitou);
       banner.classList.remove('is-visivel');
-      setTimeout(() => { banner.hidden = true; }, 300);
+      setTimeout(() => {
+        banner.hidden = true;
+        medirBanner(banner);
+      }, 300);
     });
     return banner;
+  }
+
+  /* Quanto o banner ocupa embaixo (altura + distância da borda), em
+     --ge-consentimento no <html>, enquanto ele está aberto. O hero de
+     campanha usa isso para subir o botão dele acima do banner no celular
+     (tools/campanha.js), em vez de ficar coberto até a pessoa escolher. */
+  let observador = null;
+  function medirBanner(banner) {
+    const raiz = document.documentElement;
+    if (banner.hidden) {
+      raiz.style.removeProperty('--ge-consentimento');
+      if (observador) observador.disconnect();
+      observador = null;
+      return;
+    }
+    const medir = () => {
+      const embaixo = parseFloat(getComputedStyle(banner).bottom) || 0;
+      const ocupa = Math.round(banner.offsetHeight + embaixo + 8);
+      if (ocupa) raiz.style.setProperty('--ge-consentimento', `${ocupa}px`);
+    };
+    medir();
+    if (!observador && 'ResizeObserver' in window) {
+      observador = new ResizeObserver(medir);
+      observador.observe(banner);
+    }
   }
 
   function mostrarBanner(comAtraso = true) {
     const banner = ligarBanner();
     if (!banner) return;
     banner.hidden = false;
+    medirBanner(banner);
     // Um quadro de tempo para o banner não competir com o hero na primeira
     // impressão. Ele continua obrigatório: nada dispara antes da escolha.
     requestAnimationFrame(() => {

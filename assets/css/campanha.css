@@ -668,6 +668,15 @@
 /* Green Energy: a seção entra por baixo do header sticky, como o .hero. */
 .gbf { margin-top: calc(var(--ge-header) * -1); }
 
+/* Green Energy: com o aviso de cookies aberto (consent.js mede quanto ele
+   ocupa em --ge-consentimento), o hero reserva esse espaço embaixo e o
+   botão fica acima do aviso (no celular ele cobria o botão inteiro; no
+   desktop, a última linha). Escolheu, volta ao normal. Fora: celular
+   deitado, baixo demais para isso. */
+@media (orientation: portrait), (min-height: 600px) {
+  body:has(.consentimento:not([hidden])) .gbf { --gbf-reserva-baixo: var(--ge-consentimento, 40px); }
+}
+
 /* Green Energy: o botão é a arte do designer (campanhas/natal-green/site.json).
    A placa da arte ocupa a largura da caixa do botão e fica centrada nela; o
    brilho da arte transborda. Mouse em cima ou foco: acende um halo verde. */
