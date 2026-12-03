@@ -221,8 +221,13 @@ window.GREEN_PAGAMENTO = PAGAMENTO;
    O "Valor antigo" da tabela é o TOTAL no cartão em 12x, não o à vista: o
    "de/por" daqui compara à vista com à vista (decisão do usuário, para não
    anunciar desconto que não existe; CDC art. 37). A "Pulse" da tabela de
-   12/11 não está no site. */
-window.GREEN_BLACK = { nome: 'Black Green', fim: '2026-11-30T23:59:59-03:00' };
+   12/11 não está no site.
+   Natal Green (Gabriel, 03/12/2026): a Black estendida com outro nome, os
+   MESMOS preços (`black` e `blackParcelas`), até 28/12.
+   A linha abaixo é do evento LIGADO e quem escreve é o tools/campanha.js
+   (`rotulo` e `periodo` de campanhas/<evento>/campanha.json): não edite à
+   mão, ligue o evento. */
+window.GREEN_BLACK = { nome: 'Natal Green', fim: '2026-12-28T23:59:59-03:00' };
 
 /* Parcelamento da tabela da loja: o total no cartão em PAGAMENTO.vezes (21x
    desde 19/11/2026; antes, 12x), com centavos, como na planilha. O render.js

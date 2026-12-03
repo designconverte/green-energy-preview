@@ -65,7 +65,8 @@ window.GREEN_RENDER = (() => {
 
     const daUrl = new URLSearchParams(location.search).get('utm_source');
     if (daUrl !== null) {
-      const nome = fontes[daUrl.trim().toLowerCase()] || null;
+      const chave = daUrl.trim().toLowerCase();
+      const nome = Object.prototype.hasOwnProperty.call(fontes, chave) ? fontes[chave] : null;
       try {
         if (nome) sessionStorage.setItem(CHAVE_ORIGEM, nome);
         else sessionStorage.removeItem(CHAVE_ORIGEM);

@@ -1,4 +1,4 @@
-/* HERO DE CAMPANHA · Black Green · Green Energy · Liberty + X13 · gerado em 2026-11-13 pela skill hero-campanha v1.1.0 (campanha black-green, plataforma html). Não edite à mão: mude o campanha.json e gere de novo. */
+/* HERO DE CAMPANHA · Natal Green · Green Energy · Liberty + X13 · gerado em 2026-12-03 pela skill hero-campanha v1.1.0 (campanha natal-green, plataforma html). Não edite à mão: mude o campanha.json e gere de novo. */
   /* ── Raiz: variáveis da campanha (cores, fontes, medidas da página) ── */
   .gbf {
     --gbf-fundo: #050A06;
@@ -151,7 +151,7 @@
     width: min(100cqw, 100cqh * 1.7621);
     aspect-ratio: 1163 / 660;
   }
-  .gbf__p--titulo { --x: 5.85%; --y: 15.8%; --w: 29.46%; z-index: 1; }
+  .gbf__p--titulo { --x: 5.85%; --y: 15.8%; --w: 28.44%; z-index: 1; }
   .gbf__p--cta { --x: 6.79%; --y: 62.46%; --w: 27.83%; z-index: 5; }
   .gbf__p--prod1 { --x: 34%; --y: 21.99%; --w: 33.39%; z-index: 2; }
   .gbf__p--prod2 { --x: 58.9%; --y: 26.53%; --w: 33.17%; z-index: 3; }
@@ -172,7 +172,7 @@
       --gbf-k-produtos: 1;
       --gbf-k-botao: 0.7;
       --gbf-pilha: calc(0.27 * var(--gbf-k-titulo) + 1.1179 * var(--gbf-k-produtos) + 0.2516 * var(--gbf-k-botao));
-      --gbf-largura: max(0.7507 * var(--gbf-k-produtos), 0.4111 * var(--gbf-k-titulo), 0.629 * var(--gbf-k-botao));
+      --gbf-largura: max(0.7507 * var(--gbf-k-produtos), 0.3969 * var(--gbf-k-titulo), 0.629 * var(--gbf-k-botao));
       --u: min((100vw - 16px) / var(--gbf-largura), (100svh - var(--gbf-acima) - var(--gbf-topo) - var(--gbf-reserva-baixo)) / var(--gbf-pilha));
       width: 100%;
       height: 100%;
@@ -186,7 +186,7 @@
       .gbf__cena { --u: min((100cqw - 16px) / var(--gbf-largura), 100cqh / var(--gbf-pilha)); }
     }
     .gbf__p--titulo, .gbf__p--cta { position: relative; left: auto; top: auto; flex: none; }
-    .gbf__p--titulo { width: calc(var(--u) * 0.4111 * var(--gbf-k-titulo)); margin-bottom: calc(var(--u) * -0.03 * var(--gbf-k-titulo)); }
+    .gbf__p--titulo { width: calc(var(--u) * 0.3969 * var(--gbf-k-titulo)); margin-bottom: calc(var(--u) * -0.03 * var(--gbf-k-titulo)); }
     .gbf__p--cta { width: calc(var(--u) * 0.629 * var(--gbf-k-botao)); margin-top: calc(var(--u) * 0.05 * var(--gbf-k-produtos)); }
     .gbf__grupo { display: block; flex: none; }
     .gbf__grupo-cena { display: block; position: relative; width: calc(var(--u) * 0.7507 * var(--gbf-k-produtos)); aspect-ratio: 0.7507 / 1.0679; }
@@ -668,28 +668,28 @@
 /* Green Energy: a seção entra por baixo do header sticky, como o .hero. */
 .gbf { margin-top: calc(var(--ge-header) * -1); }
 
-/* Green Energy: o botão é a arte do designer (campanhas/black-green/site.json).
+/* Green Energy: o botão é a arte do designer (campanhas/natal-green/site.json).
    A placa da arte ocupa a largura da caixa do botão e fica centrada nela; o
    brilho da arte transborda. Mouse em cima ou foco: acende um halo verde. */
 .gbf-botao--arte { perspective: none; }
 .gbf .gbf-botao__arte {
   position: absolute;
-  left: -2.56%;
+  left: -2.21%;
   top: 50%;
-  width: 104.78%;
+  width: 103.49%;
   max-width: none;
-  transform: translateY(-50.26%);
+  transform: translateY(-48.48%);
   transition: filter .3s ease, transform .3s ease;
 }
 .gbf__cta:hover .gbf-botao__arte,
 .gbf__cta:focus-visible .gbf-botao__arte,
 .gbf__cta:active .gbf-botao__arte {
   filter: drop-shadow(0 0 .6em rgba(124, 255, 46, .85)) drop-shadow(0 0 1.8em rgba(0, 194, 0, .55));
-  transform: translateY(-50.26%) scale(1.03);
+  transform: translateY(-48.48%) scale(1.03);
 }
 @media (prefers-reduced-motion: reduce) {
   .gbf .gbf-botao__arte { transition: none; }
   .gbf__cta:hover .gbf-botao__arte,
   .gbf__cta:focus-visible .gbf-botao__arte,
-  .gbf__cta:active .gbf-botao__arte { transform: translateY(-50.26%); }
+  .gbf__cta:active .gbf-botao__arte { transform: translateY(-48.48%); }
 }
