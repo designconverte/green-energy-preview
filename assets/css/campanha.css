@@ -171,7 +171,7 @@
       --gbf-k-titulo: 0.68;
       --gbf-k-produtos: 1;
       --gbf-k-botao: 0.7;
-      --gbf-pilha: calc(0.27 * var(--gbf-k-titulo) + 1.1179 * var(--gbf-k-produtos) + 0.2516 * var(--gbf-k-botao));
+      --gbf-pilha: calc(0.27 * var(--gbf-k-titulo) + 1.1915 * var(--gbf-k-produtos) + 0.2516 * var(--gbf-k-botao));
       --gbf-largura: max(0.7507 * var(--gbf-k-produtos), 0.3969 * var(--gbf-k-titulo), 0.629 * var(--gbf-k-botao));
       --u: min((100vw - 16px) / var(--gbf-largura), (100svh - var(--gbf-acima) - var(--gbf-topo) - var(--gbf-reserva-baixo)) / var(--gbf-pilha));
       width: 100%;
@@ -189,11 +189,11 @@
     .gbf__p--titulo { width: calc(var(--u) * 0.3969 * var(--gbf-k-titulo)); margin-bottom: calc(var(--u) * -0.03 * var(--gbf-k-titulo)); }
     .gbf__p--cta { width: calc(var(--u) * 0.629 * var(--gbf-k-botao)); margin-top: calc(var(--u) * 0.05 * var(--gbf-k-produtos)); }
     .gbf__grupo { display: block; flex: none; }
-    .gbf__grupo-cena { display: block; position: relative; width: calc(var(--u) * 0.7507 * var(--gbf-k-produtos)); aspect-ratio: 0.7507 / 1.0679; }
+    .gbf__grupo-cena { display: block; position: relative; width: calc(var(--u) * 0.7507 * var(--gbf-k-produtos)); aspect-ratio: 0.7507 / 1.1415; }
     .gbf__p--prod1 { --x: 11.43%; --y: 0%; --w: 81.11%; }
-    .gbf__p--prod2 { --x: 0%; --y: 40.97%; --w: 81.13%; }
-    .gbf__p--selo1 { --x: 55.55%; --y: 40.97%; --w: 43.88%; }
-    .gbf__p--selo2 { --x: 5.59%; --y: 86.03%; --w: 46.87%; }
+    .gbf__p--prod2 { --x: 0%; --y: 38.33%; --w: 81.13%; }
+    .gbf__p--selo1 { --x: 55.55%; --y: 38.33%; --w: 43.88%; }
+    .gbf__p--selo2 { --x: 5.9%; --y: 88.36%; --w: 41.72%; }
     .gbf__p--selo .gbf-selo { --selo-fonte: 9.6; }
   }
 
